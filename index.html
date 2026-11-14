@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Where Am I</title>
+  <meta name="description" content="Where you are right now: town, county, state, neighbors, outline maps, photos and the weather.">
+  <meta name="theme-color" content="#f2eee5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141412" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Where Am I">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <button class="tb-btn unit" id="unitBtn" aria-label="Switch units">°F</button>
+    <div class="tb-title" id="tbTitle"></div>
+    <div class="tb-right">
+      <button class="tb-btn" id="searchBtn" aria-label="Look up a place">
+        <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>
+      </button>
+      <button class="tb-btn" id="locateBtn" aria-label="Refresh my location">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="2" class="fill"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- WEATHER -->
+    <section class="tab" id="tab-weather" data-tab="weather">
+      <div class="hero">
+        <div class="eyebrow" id="heroLabel">You are in</div>
+        <h1 class="hero-town" id="heroTown">Finding you…</h1>
+        <div class="hero-sub" id="heroSub"></div>
+        <div class="hero-coords mono" id="heroCoords"></div>
+      </div>
+      <div id="locError"></div>
+      <div class="now" id="now"></div>
+      <div id="alerts"></div>
+
+      <h2 class="sec">Next 24 hours</h2>
+      <p class="sec-note" id="hourlySummary"></p>
+      <div class="hourly" id="hourly"></div>
+
+      <h2 class="sec">Ten days</h2>
+      <div id="daily"></div>
+
+      <h2 class="sec">Conditions</h2>
+      <div class="tiles" id="tiles"></div>
+      <p class="foot" id="updated"></p>
+    </section>
+
+    <!-- CALENDAR -->
+    <section class="tab" id="tab-calendar" data-tab="calendar">
+      <div class="page-head">
+        <div class="eyebrow">Weather by date</div>
+        <h1 class="page-title">Calendar</h1>
+      </div>
+      <div id="calendar"></div>
+      <div id="calStats"></div>
+    </section>
+
+    <!-- PLACE -->
+    <section class="tab" id="tab-place" data-tab="place">
+      <div class="page-head">
+        <div class="eyebrow">About this place</div>
+        <h1 class="page-title" id="placeTitle">This place</h1>
+        <div class="hero-sub" id="placeSub"></div>
+      </div>
+      <div class="photos" id="photos"></div>
+      <div id="about"></div>
+
+      <h2 class="sec">Outline</h2>
+      <div class="seg" id="outlineSeg"></div>
+      <div class="outline" id="outline"></div>
+      <p class="outline-cap" id="outlineCap"></p>
+
+      <div id="facts"></div>
+    </section>
+
+    <!-- NEARBY -->
+    <section class="tab" id="tab-nearby" data-tab="nearby">
+      <div class="page-head">
+        <div class="eyebrow">Within an hour or so</div>
+        <h1 class="page-title">Nearby</h1>
+      </div>
+      <h2 class="sec">Neighboring counties</h2>
+      <div id="counties"></div>
+
+      <h2 class="sec">Towns &amp; cities</h2>
+      <div id="places"></div>
+
+      <h2 class="sec">Landmarks</h2>
+      <div class="gallery" id="gallery"></div>
+
+      <p class="foot credits">
+        Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.
+        Weather from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, alerts from the <a href="https://www.weather.gov/" target="_blank" rel="noopener">National Weather Service</a>.
+        Photos and facts from <a href="https://www.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a>, <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> and <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>.
+        Census areas from the <a href="https://geo.fcc.gov/api/census/" target="_blank" rel="noopener">FCC</a>.
+      </p>
+    </section>
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button data-tab="weather" class="active">
+      <svg viewBox="0 0 24 24"><circle cx="8" cy="8.5" r="3.2"/><path d="M8 2.3v1.4M1.8 8.5h1.4M3.6 4.1l1 1M12.4 4.1l-1 1"/><path class="bg" d="M9 20h9a3.5 3.5 0 0 0 .3-7A5 5 0 0 0 8.8 14.1 3 3 0 0 0 9 20z"/></svg>
+      <span>Weather</span>
+    </button>
+    <button data-tab="calendar">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2"/></svg>
+      <span>Calendar</span>
+    </button>
+    <button data-tab="place">
+      <svg viewBox="0 0 24 24"><path d="M12 21.5s6.5-6 6.5-11.5a6.5 6.5 0 0 0-13 0c0 5.5 6.5 11.5 6.5 11.5z"/><circle cx="12" cy="10" r="2.3"/></svg>
+      <span>Place</span>
+    </button>
+    <button data-tab="nearby">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.3 8.7l-2 4.6-4.6 2 2-4.6z"/></svg>
+      <span>Nearby</span>
+    </button>
+  </nav>
+
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="daySheet" role="dialog" aria-modal="true" aria-label="Day detail">
+    <div class="grabber"></div>
+    <button class="sheet-close" data-close aria-label="Close">Close</button>
+    <div id="dayBody"></div>
+  </div>
+  <div class="sheet" id="searchSheet" role="dialog" aria-modal="true" aria-label="Look up a place">
+    <div class="grabber"></div>
+    <button class="sheet-close" data-close aria-label="Close">Close</button>
+    <h3 class="sheet-title">Look up a place</h3>
+    <form id="searchForm" autocomplete="off">
+      <input id="searchInput" type="search" placeholder="Town, ZIP code or address" enterkeyhint="search">
+    </form>
+    <button class="btn wide" id="useGps">Use my current location</button>
+    <div id="searchResults"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
