@@ -1015,6 +1015,11 @@ $('#searchForm').onsubmit = async e => {
   }
 };
 
+// Block zooming: iOS Safari ignores user-scalable=no, so stop pinch and double-tap zoom directly.
+['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
+document.addEventListener('touchmove', e => { if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault(); }, { passive: false });
+// Double-tap zoom is turned off by `touch-action` in style.css.
+
 // Refresh when the app returns to the foreground after 10+ minutes.
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && S.data?.source === 'gps' && Date.now() - S.data.fetchedAt > 10 * 60 * 1000) locateAndLoad();
